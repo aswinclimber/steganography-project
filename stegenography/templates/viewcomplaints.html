@@ -1,0 +1,27 @@
+{% include 'adminheader.html'%}
+<center>
+    <h1>view complaints</h1>
+    <table class="table" style="margin-top: 150px;">
+        <tr>
+            <th>slno</th>
+            <th>soldier_id</th>
+            <th>complaint_des</th>
+            <th>usertype</th>
+            <th>reply</th>
+            <th>date</th>
+        </tr>
+        {% for i in  data['complaints'] %}
+        <tr>
+            <td>{{loop.index}}</td>
+            <td>{{i['soldier_id']}}</td>
+            <td>{{i['complaint_des']}}</td>
+            <td>{{i['usertype']}}</td>
+            <td> {{i['reply']}}<a href="/reply?id={{i['complaint_id']}}">    reply</a></td>
+            <td>{{i['date']}}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</center>
+<br><br><br><br><br><br><br>
+{% include 'footer.html' %}

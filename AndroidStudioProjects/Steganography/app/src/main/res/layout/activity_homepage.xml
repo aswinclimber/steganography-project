@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="24dp"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="#80a3b18a"
+    tools:context=".homepage">
+
+    <TextView
+        android:id="@+id/header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Steganography"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="#344E41"
+        android:layout_marginBottom="36dp" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="4dp"
+        android:layout_marginBottom="16dp"
+        app:cardBackgroundColor="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/viewprofile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VIEW PROFILE"
+                android:padding="12dp"
+                app:cornerRadius="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#588157"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sendcomplaints"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SEND COMPLAINTS"
+                android:padding="12dp"
+                app:cornerRadius="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#588157"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/viewnotification"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VIEW NOTIFICATION"
+                android:padding="12dp"
+                app:cornerRadius="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#588157"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="UPLOAD DATA"
+                android:padding="12dp"
+                app:cornerRadius="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#588157"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/sharedata"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VIEW UPLOADED DATA"
+                android:padding="12dp"
+                app:cornerRadius="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#588157"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/viewshare"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VIEW SHARE DATA"
+                android:padding="12dp"
+                app:cornerRadius="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#588157"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/button3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RECEIVED DATA"
+                android:padding="12dp"
+                app:cornerRadius="8dp"
+                android:layout_marginBottom="8dp"
+                android:backgroundTint="#588157"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/logout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="LOGOUT"
+                android:padding="12dp"
+                app:cornerRadius="8dp"
+                android:backgroundTint="#588157"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

@@ -1,0 +1,86 @@
+{% include 'departmentheader.html' %}
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #333333;
+            font-size: 2rem;
+        }
+
+        table {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 80%;
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        td {
+            border-bottom: 1px solid #dddddd;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:last-child td {
+            border-bottom: none; /* Remove border for the last row */
+        }
+        footer {
+    background-color: #333333;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 10px;
+    width: 100%;
+    position: relative;
+    bottom: 0;
+    }
+    </style>
+    <h1>View Notification</h1>
+    <table style="margin-top: 100px;">
+        <tr>
+            <th>Sl. No</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Date</th>
+        </tr>
+        {% for i in data['view'] %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ i['title'] }}</td>
+            <td>{{ i['desc'] }}</td>
+            <td>{{ i['date'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br><br><br>
+    {% include 'footer.html' %}
+</body>

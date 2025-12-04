@@ -1,0 +1,66 @@
+{% include 'adminheader.html'%}
+
+<center>
+
+
+{% if data['up'] %}
+    <form method="post">
+        <table style="margin-top: 200px;">
+            <tr>
+                <td>
+                    <h2>update designation</h2> <input type="text" name="desig" value="{{data['up'][0]['designation_name']}}" class="form-control">                
+                </td></tr>
+            
+                <td><input type="submit" name="update" value="update" class="btn btn-warning"></td>
+                 
+
+        </table>
+        <br><br><br><br><br><br>
+
+{% else %}
+
+
+    <h1 style="margin-top: 200px;">manage designation</h1>
+    <form method="post">
+        <table>
+            <tr>
+                <td>
+                    Add designation              
+                </td>
+                <td>
+                    <input type="text" name="adddesignation" class="form-control">  
+                </td><br>
+            
+
+                <td><input type="submit" name="send" value="Add" class="btn btn-warning"></td></tr>
+
+        
+
+        </table>
+    
+
+    </form>
+
+    <h2>Designation</h2>
+    <table class="table">
+        <tr>
+            <th>slno</th>
+            <th>Designation</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+        {% for i in data['view'] %}
+        <tr>
+            <td>{{loop.index}}</td>
+            <td>{{i['designation_name']}}</td>
+            <td><a href="?action=update&id={{i['designation_id']}}">update</a></td>
+            <td><a href="?action=delete&id={{i['designation_id']}}">delete</a></td>
+        </tr>
+
+        {% endfor %}
+    </table>
+    {% endif %}
+
+</center>
+
+{% include 'footer.html' %}

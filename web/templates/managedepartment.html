@@ -1,0 +1,237 @@
+{% include 'adminheader.html'%}
+<center>
+{% if data['up'] %}
+<form method="post">
+    <table style="margin-top: 200px;">
+        <tr>
+            <td>
+                update department <input type="text" name="depart" value="{{data['up'][0]['department_name']}}">
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <input type="submit" name="update" value="update">
+            </td>
+        </tr>
+
+    </table>
+
+</form><br><br><br><br><br><br><br><br><br><br><br>
+
+{% else %}
+
+    
+    <!-- <h1>manage department</h1>
+    <form method="post">
+        <table style="margin-top: 100px;">
+            <tr>
+                <td>department name <input type="text" name="dname"></td>
+            </tr>    
+                <tr><td>username <input type="text" name="uname"></td></tr>
+                 <tr><td>password <input type="password" name="password"></td></tr>
+                 <tr><td><input type="submit" name="submit" value="submit"></td></tr>               
+        </table>
+    </form> -->
+    <br><br><br><br>
+    <form class="w-25 shadow p-4" method="post" style="margin-top: 50px;">
+        <h1 style="color: #b7b7b7;">Manage Department</h1>
+        <div class="form-group">
+          <input type="text" class="form-control mt-3" name="dname"  placeholder="Department name" required>
+        </div>
+        <div class="form-group">
+         <input type="text" class="form-control mt-3" name="uname"  placeholder="username" required>
+        </div>
+        <div class="form-group">
+          <input type="password" class="form-control mt-3" id="exampleInputPassword1" name="password" placeholder="Password" required>
+        </div>
+        <br>
+        <button type="submit" name="submit" id="btn">Login</button>
+        </form>
+
+    <!-- <form class="w-25 shadow p-4" method="post">
+        <table style="margin-top: 100px;">
+        <tr><td>
+        <div class="form-group">Department name
+          <input type="text" class="form-control mt-3" placeholder="department name" name="dname">
+        </div></td></tr>
+        <tr><td>
+        <div class="form-group">
+          <input type="password" class="form-control mt-3" id="exampleInputPassword1" name="password" placeholder="Password">
+        </div>
+        </td></tr>
+        <td></tr>
+        <div class="form-group">
+            <input type="password" class="form-control mt-3" id="exampleInputPassword1" name="password" placeholder="Password">
+       </div>
+        <button type="submit" name="submit" class="btn btn-primary w-100 mt-3">Login</button>
+      </form> -->
+<br><br>
+<h2 class="section-title">Department</h2>
+<div class="container">
+    <div class="row justify-content-center">
+        {% for i in data['view'] %}
+        <div class="col-md-4">
+            <div class="card department-card mt-4">
+                <div class="card-header">
+                    <h5 class="card-title">Department</h5>
+                </div>
+                <div class="card-body">
+                    <p class="department-name">{{ i['department_name'] }}</p>
+                </div>
+                <div class="card-footer">
+                    <a href="?action=update&id={{ i['department_id'] }}" class="btn update-btn">Update</a>
+                    <a href="?action=delete&id={{ i['department_id'] }}" class="btn delete-btn">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<h2 class="section-title">Soldier</h2>
+<div class="container">
+    <div class="row justify-content-center">
+        {% for i in data1['sol'] %}
+        <div class="col-md-4">
+            <div class="card soldier-card mt-4">
+                <div class="card-header">
+                    <h5 class="card-title">Soldier</h5>
+                </div>
+                <div class="card-body">
+                    <p class="soldier-name">{{ i['soldier_name'] }}</p>
+                    <p class="department-name">Department: {{ i['department_name'] }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+/* General styling */
+#btn {
+    background-color: #ef6603; /* Vibrant orange */
+    color: white; /* Contrast for text */
+    height: 50px;
+    width: 120px; /* Slightly wider for better balance */
+    border: none; /* Remove default border */
+    border-radius: 10px; /* Add rounded corners */
+    font-size: 16px; /* Slightly larger text */
+    font-weight: bold; /* Make text stand out */
+    text-transform: uppercase; /* Add uppercase text styling */
+    cursor: pointer; /* Show pointer cursor on hover */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Add subtle shadow for depth */
+    transition: all 0.3s ease-in-out; /* Smooth transitions */
+}
+
+#btn:hover {
+    background-color: #ff7b1c; /* Slightly lighter orange on hover */
+    transform: scale(1.1); /* Slightly increase size on hover */
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3); /* Enhance shadow on hover */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #343a40; /* Dark background */
+    margin: 0;
+    padding: 0;
+    color: #ef6603; /* Accent color */
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    color: #ef6603;
+}
+
+/* Card styling */
+.card {
+    background-color: #1e1e1e; /* Darker card background */
+    border: none;
+    border-radius: 22px;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #f5f5f5; /* Light text for contrast */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    background-color: #363844; /* Accent header */
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    border-radius: 22px;
+    color: #b7b7b7; /* Dark text on header */
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 15px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-body .department-name,
+.card-body .soldier-name {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #f5f5f5;
+    margin: 10px 0;
+}
+
+.card-footer {
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    border-top: 1px solid #333;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.update-btn {
+    background-color:#ef6603;
+    color: black; 
+}
+
+.update-btn:hover {
+    background-color: #ef6603;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #ef6603;
+    color: #121212;
+}
+
+.delete-btn:hover {
+    background-color: #ef6603;
+    color: white;
+}
+
+
+</style>
+
+
+
+   
+{% endif %}
+    </center><br><br><br>
+
+{% include 'footer.html' %}

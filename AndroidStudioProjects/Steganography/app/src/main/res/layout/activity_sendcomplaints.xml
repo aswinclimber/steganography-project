@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".sendcomplaints"
+    android:orientation="vertical"
+    android:padding="16dp"
+
+    android:gravity="center">
+
+    <!-- Title Text -->
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Send Complaints"
+        android:textSize="24sp"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"/>
+
+    <!-- EditText for Complaint -->
+    <!-- EditText for Complaint -->
+    <EditText
+        android:id="@+id/sendcomp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ems="10"
+        android:inputType="textMultiLine"
+    android:hint="Enter your complaint here"
+    android:background="@drawable/edit_text_bg"
+    android:textColor="@color/black"
+    android:padding="12dp"
+    android:layout_marginBottom="16dp"
+
+    android:lines="4"
+    android:maxLines="6"
+    android:scrollbars="vertical"
+    android:gravity="top|start" />
+
+
+    <!-- Submit Button -->
+    <Button
+        android:id="@+id/scsub"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Submit"
+        android:textColor="@android:color/white"
+        android:background="@drawable/button_bg"
+        android:textSize="16sp"
+        android:padding="12dp"
+        android:layout_marginBottom="24dp" />
+
+    <!-- ListView for displaying complaints -->
+    <ListView
+        android:id="@+id/lview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"
+        android:divider="@android:color/darker_gray"
+        android:dividerHeight="1dp"
+        android:paddingTop="8dp" />
+
+</LinearLayout>
